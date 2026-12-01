@@ -1,0 +1,56 @@
+// fgsdk-deps.gradle — third-party deps mà fgsdk-release.aar CẦN nhưng KHÔNG gói kèm.
+// AAR chỉ chứa code SDK đã compile; deps dưới đây bên dùng phải tự khai để runtime kéo về.
+//
+// Cách dùng: trong build.gradle của module app native Cocos (native/engine/android/app):
+//     dependencies {
+//         implementation fileTree(dir: 'libs', include: ['*.aar'])   // fgsdk-release.aar (+ fgnative-lib-release.aar khi có native và đã cài)
+//         (extension tự chèn khối này vào app build.gradle lúc Build — không phải khai tay)
+//     }
+// (hoặc copy nguyên khối dependencies bên dưới vào app build.gradle.)
+//
+// Version = baseline spec §17 (đã map Unity-plugin → native SDK). Pin lại nếu project khác.
+//
+// Mạng quảng cáo tuỳ chọn (Phase 21): mỗi dòng implementation thuộc nhóm của tiêu đề "[fgsdk-group: …]" gần nhất phía
+// trên. Lúc Build extension đọc providers.android trong assets/resources/fg_ads_config.json và chỉ chép nhóm cần:
+//   core   — luôn kèm
+//   max    — providers có max / applovin / applovin_max
+//   gma    — có admob / google_admob HOẶC native / nativeadvance (+ meta-data APPLICATION_ID)
+//   native — có native / nativeadvance (+ chép fgnative-lib-release.aar từ <project>/fgsdk-modules/native-advance/ vào
+//            app/libs nếu game đã cài Native Advance bằng FGSDK Setup; chưa cài thì cảnh báo, không dùng native thì gỡ)
+// Chưa có config / JSON hỏng / thiếu khối providers → kèm đủ + cảnh báo. File này luôn giữ ĐỦ bản ghim (sync-sdk --check
+// đối chiếu với master native/android/build.gradle.kts).
+//
+// AAR: fgsdk-release.aar (+ fgnative-lib-release.aar khi có native và đã cài, QD21.3) được androidutils chép vào app/libs —
+// fileTree(dir:'libs', include:['*.jar','*.aar']) có sẵn của Cocos tự include, KHÔNG khai thêm ở đây
+// (khai nữa = Duplicate class). fgnative cần play-services-ads ≥ 25.0.0 + constraintlayout 2.2.1 (nhóm gma + native).
+
+dependencies {
+    // [fgsdk-group: core] — luôn kèm. Transitive deps của AAR (AAR local KHÔNG mang theo → phải khai lại). kotlin-stdlib do injector tự thêm.
+    implementation("androidx.core:core-ktx:1.13.1")                             // :fgsdk dùng core-ktx
+    implementation("androidx.appcompat:appcompat:1.6.1")                        // Activity/context
+
+    implementation("com.google.code.gson:gson:2.11.0")                          // parse config JSON
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")      // consent §6 — = Unity 4.1.0 (luôn kèm, QD21.6)
+    implementation("com.google.firebase:firebase-analytics:23.0.0")            // tracking §9 — = Unity 4.1.0 (ghim từng artifact, không BoM)
+    implementation("com.google.firebase:firebase-messaging:25.0.1")             // FCM uninstall token §9.4
+    implementation("com.google.firebase:firebase-config:23.0.1")               // RC §10
+    implementation("com.appsflyer:af-android-sdk:6.17.5")                       // §9.4 — = Unity; đi cặp connector bên dưới
+    implementation("com.android.installreferrer:installreferrer:2.1")           // §9.4 — AF đọc Play Install Referrer (= Unity)
+    implementation("com.appsflyer:purchase-connector:2.2.0")                    // §11 ROI360 — = Unity, Billing 8. KHÔNG 2.3.0: build cho AF 7.x → crash LogTag, mất af_purchase
+    implementation("com.android.billingclient:billing-ktx:8.3.0")              // IAP §11 — đồng bộ Unity IAP 5.2.1; Google Play bắt ≥ 8.0.0 từ 31/08/2026
+
+    // [fgsdk-group: max] — AppLovin MAX
+    implementation("com.applovin:applovin-sdk:13.6.0")                          // ads MAX §7 — = Unity 4.1.0
+
+    // [fgsdk-group: gma] — Google Mobile Ads (AdMob và/hoặc native)
+    implementation("com.google.android.gms:play-services-ads:25.0.0")           // AdMob §8 — = Unity 4.1.0, native ads cần ≥ 25
+
+    // [fgsdk-group: native] — native ads (AAR fgnative)
+    implementation("androidx.constraintlayout:constraintlayout:2.2.1")        // layout của AAR native ads fgnative
+}
+
+// ⚠️ Ngoài deps: cần
+//  - AndroidManifest meta-data com.google.android.gms.ads.APPLICATION_ID — extension tự ghi id thật khi config có; kèm nhóm
+//    gma mà config thiếu id → ghi id thử của Google + cảnh báo (GMA thiếu id là app dừng ngay lúc mở)
+//  - google-services.json + plugin com.google.gms.google-services (nếu dùng Firebase qua Gradle)
+//  - minSdk >= 24

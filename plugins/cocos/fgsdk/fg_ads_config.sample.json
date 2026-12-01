@@ -1,0 +1,174 @@
+{
+    "configVersion": 2,
+    "enabled": true,
+    "maxOnlyCountries": [
+        "RU"
+    ],
+    "providers": {
+        "android": [
+            "max",
+            "admob",
+            "native"
+        ],
+        "ios": [
+            "max"
+        ]
+    },
+    "maxSdkKey": "SAMPLE_MAX_SDK_KEY",
+    "admobAppId": {
+        "android": "ca-app-pub-3940256099942544~3347511713",
+        "ios": "ca-app-pub-3940256099942544~1458002511"
+    },
+
+    "behavior": {
+        "retryBaseSeconds": 4,
+        "retryMaxSeconds": 64,
+        "retryMaxAttempts": 6
+    },
+
+    "formats": {
+        "interstitial": {
+            "enabled": true,
+            "autoLoad": true,
+            "autoReloadAfterClose": true
+        },
+        "rewarded": {
+            "enabled": true,
+            "autoLoad": true,
+            "autoReloadAfterClose": true
+        },
+        "appOpen": {
+            "enabled": true,
+            "autoLoad": true,
+            "autoReloadAfterClose": true
+        },
+        "banner": {
+            "enabled": true,
+            "autoLoad": true,
+            "adaptive": true,
+            "position": "bottom"
+        },
+        "mrec": {
+            "enabled": false,
+            "autoLoad": false
+        },
+        "native": {
+            "enabled": true,
+            "autoLoad": true
+        }
+    },
+
+    "max": {
+        "interstitial": {
+            "android": "SAMPLE_MAX_INTERSTITIAL",
+            "ios": ""
+        },
+        "rewarded": {
+            "android": "SAMPLE_MAX_REWARDED",
+            "ios": ""
+        },
+        "banner": {
+            "android": "SAMPLE_MAX_BANNER",
+            "ios": ""
+        },
+        "mrec": {
+            "android": "",
+            "ios": ""
+        },
+        "appOpen": {
+            "android": "SAMPLE_MAX_APPOPEN",
+            "ios": ""
+        }
+    },
+
+    "admob": {
+        "rewarded": {
+            "android": "ca-app-pub-3940256099942544/5224354917",
+            "ios": "ca-app-pub-3940256099942544/1712485313"
+        },
+        "banner": {
+            "android": "ca-app-pub-3940256099942544/6300978111",
+            "ios": "ca-app-pub-3940256099942544/2934735716"
+        },
+        "mrec": {
+            "android": "",
+            "ios": ""
+        },
+        "interstitial": [
+            {
+                "group": "inter_gameover",
+                "enabled": true,
+                "android": "ca-app-pub-3940256099942544/1033173712",
+                "ios": "ca-app-pub-3940256099942544/4411468910",
+                "autoLoad": true,
+                "autoReloadAfterClose": true
+            },
+            {
+                "group": "inter_shop",
+                "enabled": true,
+                "android": "ca-app-pub-3940256099942544/8691691433",
+                "ios": "ca-app-pub-3940256099942544/5135589807",
+                "autoLoad": false,
+                "autoReloadAfterClose": false
+            }
+        ],
+        "appOpen": [
+            {
+                "group": "aoa_resume",
+                "enabled": true,
+                "android": "ca-app-pub-3940256099942544/9257395921",
+                "ios": "ca-app-pub-3940256099942544/5575463023",
+                "autoLoad": true,
+                "autoReloadAfterClose": true
+            }
+        ],
+        "native": {
+            "fullscreen": [
+                {
+                    "group": "native_gameover",
+                    "enabled": true,
+                    "autoLoad": false,
+                    "layout": "fg_fs",
+                    "closeDelaySeconds": 5,
+                    "reloadAfterClose": true,
+                    "id": "ca-app-pub-3940256099942544/2247696110"
+                },
+                {
+                    "group": "native_gameover_double",
+                    "enabled": true,
+                    "autoLoad": false,
+                    "layout": "fg_fs_double",
+                    "closeDelaySeconds": 3,
+                    "autoNextSeconds": 8,
+                    "dimCloseButton": true,
+                    "reloadAfterClose": true,
+                    "id": "ca-app-pub-3940256099942544/2247696110",
+                    "nextIds": [
+                        "ca-app-pub-3940256099942544/2247696110"
+                    ]
+                }
+            ],
+            "inline": [
+                {
+                    "group": "native_banner_home",
+                    "enabled": true,
+                    "autoLoad": true,
+                    "layout": "fg_bn",
+                    "position": "bottom",
+                    "reloadSeconds": 30,
+                    "id": "ca-app-pub-3940256099942544/2247696110"
+                },
+                {
+                    "group": "native_mrec_shop",
+                    "enabled": true,
+                    "autoLoad": false,
+                    "layout": "fg_mrec",
+                    "position": "center",
+                    "reloadSeconds": 30,
+                    "heightFraction": 0.35,
+                    "id": "ca-app-pub-3940256099942544/2247696110"
+                }
+            ]
+        }
+    }
+}

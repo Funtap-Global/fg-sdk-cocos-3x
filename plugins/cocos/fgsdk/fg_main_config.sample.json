@@ -1,0 +1,25 @@
+{
+    "configVersion": 2,
+    "testDevices": [],
+
+    "app": {
+        "baseApiDomain": "https://api-lego.mobgame.mobi",
+        "appKey": "999",
+        "gameCode": "999",
+        "packageName": {
+            "android": "com.example.cocosnative",
+            "ios": "com.example.cocosnative"
+        }
+    },
+
+    "privacy": {
+        "privacyPolicyUrl": "https://example.com/privacy",
+        "termsOfServiceUrl": "https://example.com/terms",
+        "trackingUsageDescription": "We use your data to personalize ads."
+    },
+
+    "appsflyer": {
+        "devKey": "SAMPLE_AF_DEVKEY",
+        "iosAppId": "SAMPLE_IOS_APPID"
+    }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment merge vào AndroidManifest của app native Cocos (hooks androidutils sẽ chèn).
+     AdMob app id THẬT lấy từ fg_ads_config.json `admobAppId.android` (config v1: google_admob_app_id
+     trong fg_main_config.json) qua manifest placeholder. Config không có id: kèm play-services-ads (providers.android có
+     admob/native, hoặc thiếu config) → tooling ghi id THỬ của Google + cảnh báo (thiếu id là GMA dừng app lúc mở);
+     không kèm → không ghi.
+     Cờ build (QD12) — tooling tự thêm/GỠ, KHÔNG khai tay:
+       <meta-data android:name="com.funtap.global.sdk.FG_TEST_ADS" android:value="true"/>          (ad AdMob test)
+       <meta-data android:name="com.funtap.global.sdk.DISABLE_SDK_DEBUGGER" android:value="true"/> (tắt log SDK) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.funtap.global.sdk">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <application>
+        <!-- AdMob §8 — app_id thật do config cấp; hooks thay ${FGSDK_ADMOB_APP_ID} bằng giá trị đọc từ config -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${FGSDK_ADMOB_APP_ID}" />
+    </application>
+</manifest>

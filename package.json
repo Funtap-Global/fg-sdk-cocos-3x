@@ -1,0 +1,105 @@
+{
+    "package_version": 2,
+    "name": "funtap-global-sdk-cocos",
+    "version": "4.1.5",
+    "author": "Funtap",
+    "editor": ">=3.8.0",
+    "description": "Funtap Global SDK — native (Android/iOS) for Cocos Creator.",
+    "title": "FGSDK",
+    "main": "./dist/main.js",
+    "publishConfig": {
+        "registry": "https://packages.funtapglobal.com/"
+    },
+    "files": [
+        "dist",
+        "plugins",
+        "@types",
+        "README.md",
+        "package.json",
+        "fgsdk-signature.json"
+    ],
+    "scripts": {
+        "build": "tsc"
+    },
+    "contributions": {
+        "builder": "./dist/builder.js",
+        "menu": [
+            {
+                "path": "FGSDK",
+                "label": "Fetch Config",
+                "message": "open-panel"
+            },
+            {
+                "path": "FGSDK",
+                "label": "IAP Config",
+                "message": "open-iap-panel"
+            }
+        ],
+        "messages": {
+            "open-panel": {
+                "methods": [
+                    "openPanel"
+                ]
+            },
+            "open-iap-panel": {
+                "methods": [
+                    "openIapPanel"
+                ]
+            },
+            "enable": {
+                "methods": [
+                    "enable"
+                ]
+            },
+            "disable": {
+                "methods": [
+                    "disable"
+                ]
+            }
+        }
+    },
+    "panels": {
+        "fetch": {
+            "title": "FGSDK Config Fetcher",
+            "type": "dockable",
+            "main": "./dist/panels/fetch.js",
+            "size": {
+                "min-width": 380,
+                "min-height": 260,
+                "width": 420,
+                "height": 320
+            }
+        },
+        "iap": {
+            "title": "FGSDK IAP Config",
+            "type": "dockable",
+            "main": "./dist/panels/iap.js",
+            "size": {
+                "min-width": 420,
+                "min-height": 320,
+                "width": 520,
+                "height": 460
+            }
+        }
+    },
+    "dependencies": {
+        "@xmldom/xmldom": "^0.9.8",
+        "fs-extra": "^10.0.0",
+        "plist": "^3.0.6",
+        "uuid": "^8.3.2",
+        "xcode": "^3.0.1"
+    },
+    "bundleDependencies": [
+        "@xmldom/xmldom",
+        "fs-extra",
+        "plist",
+        "uuid",
+        "xcode"
+    ],
+    "devDependencies": {
+        "@cocos/creator-types": "^3.8.6",
+        "@types/fs-extra": "^5.0.4",
+        "@types/node": "^18.17.1",
+        "typescript": "^5.8.2"
+    }
+}
